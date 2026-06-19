@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Benjamin Fry - Personal Website" />
+  <title>Benjamin Fry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">Benjamin Fry</a>
+
+      <button class="nav-toggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="assets/benjamin_fry-cv-0626.pdf" class="btn btn-primary btn-sm"
+           target="_blank" rel="noopener">Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ HERO ═════════════════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <p class="hero-label">PhD Candidate · Biophysics · Harvard University</p>
+        <h1>Benjamin Fry</h1>
+        <p class="hero-tagline">
+          Designing protein small-molecule interactions. Interested in geometric deep learning, structural biology, and drug discovery.
+        </p>
+        <div class="hero-ctas">
+          <a href="mailto:bfry@g.harvard.edu" class="btn btn-primary">Contact</a>
+          <a href="https://scholar.google.com/citations?user=2TE2_OkAAAAJ" class="btn btn-ghost" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://github.com/benf549" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="avatar" aria-hidden="true">
+          <img src="assets/headshot-sq.png" alt="Benjamin Fry" />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ════════════════════════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="sh">About</h2>
+      <div class="about-layout">
+
+        <div class="about-bio">
+          <p>
+            I am a PhD candidate in the <a href="https://www.polizzilab.org">Polizzi Lab</a> at Dana-Farber Cancer Institute &amp; Harvard Medical School, advised by Prof. Nicholas Polizzi. 
+            My research focuses on developing new algorithms for the <i>de novo</i> design of proteins that interact with small-molecules with applications in drug delivery and biosensing.
+            I led the development of <a href="#laser-id">LASErMPNN</a>: a graph neural network optimized for the structure-conditioned design of proteins that bind small molecule ligands. 
+            While developing LASErMPNN, we discovered that iterating rounds of LASErMPNN sequence design with protein-ligand co-structure prediction in a protocol we call <a href="#laser-id"> NISE (Neural Iterative Selection and Expansion)</a> enables the design of drug-binding proteins with unprecedented success rates and affinities when combined with the proper filters and ranking criteria. 
+            My current research is focused on refining NISE and using it to design binders for a wide range of small molecule ligands. 
+            NISE has produced binders to over a dozen diverse drug-like targets experimentally verified so far!
+            After graduation, I plan to transition from academia to industry with the goal of continuing my work at the interface of machine learning, structural biology, and therapeutic design.
+            I am passionate about contributing to open-source software and have contributed to several open-source packages including <a href="https://github.com/benf549">my own </a> and others widely used by the structural biology community <a href="https://www.github.com/jwohlwend/boltz">(e.g. Boltz)</a> 
+          </p>
+        </div>
+
+        <aside class="about-side">
+          <div class="info-box">
+            <h3>Research Interests</h3>
+            <ul>
+              <li>Drug-Binding Protein Design</li>
+              <li>Biologic & Small-Molecule Drug Development</li>
+              <li>Geometric Deep Learning</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>Education</h3>
+            <div class="edu">
+              <strong>PhD, Biophysics</strong>
+              <span>Harvard University · 2022-present (expected graduation May 2027)</span>
+            </div>
+            <div class="edu">
+              <strong>BA, Biophysics</strong>
+              <span>Johns Hopkins University · 2018-2022</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RESEARCH / DEMOS ══════════════════════════════════════ -->
+  <section id="research" class="section section-tint">
+    <div class="container">
+      <h2 class="sh">Designed Proteins</h2>
+      <p class="section-lead">
+        Interactive visualization of crystal structures of some <i>de novo</i> designed drug-binding proteins generated with <a href="#laser-id">LASErMPNN and NISE</a>. 
+        See our article in <a href="https://www.nature.com/articles/s41586-026-10670-w"><i>Nature</i></a> for more info on these proteins!
+      </p>
+
+      <div class="viewer-grid">
+
+        <article class="viewer-card">
+          <div class="mol-viewer"
+               data-pdb="assets/apex_trim.pdb"
+               data-ligand="GG2"
+               data-sdf="assets/apex_lig.sdf"></div>
+          <div class="viewer-body">
+            <h3>Apixaban-binding Protein Exemplar (APEX)</h3>
+            <p>
+              Crystallographic structure of (1.9 Å) APEX protein bound to its
+              target ligand Apixaban.
+              <br>
+              <b> K<sub>d</sub> = 80 ± 40 picomolar</b>
+              <br>
+              <i>To our knowledge at the time of publication, APEX is the highest affinity drug-binding protein ever designed by computation alone.</i>
+              
+            </p>
+            <ul class="tags">
+              <li>X-ray</li>
+              <li>Ligand: <a href="https://pubchem.ncbi.nlm.nih.gov/compound/Apixaban">Apixaban</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="viewer-card">
+          <div class="mol-viewer"
+               data-pdb="assets/9nzg_xtal.pdb"
+               data-ligand="X9E"
+               data-sdf="assets/9nzg_lig.sdf"
+               data-rotate-y="220"
+               data-rotate-z="200">
+          </div>
+
+          <div class="viewer-body">
+            <h3>Exatecan-protein Interaction Construct (EPIC)</h3>
+            <p>
+              Crystallographic structure (2.21 Å) of the EPIC protein bound to its target ligand Exatecan.
+              <br>
+              <b>K<sub>d</sub> = 8 ± 1.6 nanomolar</b>
+            </p>
+            <ul class="tags">
+              <li>X-ray</li>
+              <li>RCSB PDB: <a href="https://www.rcsb.org/structure/9NZG">9NZG</a></li>
+              <li>Ligand: <a href="https://pubchem.ncbi.nlm.nih.gov/compound/Exatecan">Exatecan</a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PUBLICATIONS ══════════════════════════════════════════ -->
+  <section id="publications" class="section">
+    <div class="container">
+      <h2 class="sh">Publications</h2>
+
+      <ul class="pub-list">
+
+        <li class="pub" id="laser-id">
+          <div class="pub-meta">
+            <b class="pub-year">2026</b>
+            <span class="pub-badge">Article</span>
+          </div>
+          <div class="pub-details">
+            <p class="pub-title">
+              <a href="https://www.nature.com/articles/s41586-026-10670-w" target="_blank" rel="noopener">Zero-shot design of drug-binding proteins via neural selection-expansion</a>
+            </p>
+            <p class="pub-authors"><b>Benjamin Fry</b>, Kaia Slaw, Nicholas Polizzi</p>
+            <p class="pub-venue">
+              <i>Nature</i>
+            </p>
+            <div class="pub-links">
+              <a class="pill" href="https://www.nature.com/articles/s41586-026-10670-w">Article in <i>Nature</i></a>
+              <a class="pill" href="https://github.com/polizzilab/NISE">NISE GitHub</a>
+              <a class="pill" href="https://github.com/polizzilab/LASErMPNN">LASErMPNN GitHub</a>
+              <a class="pill" href="https://github.com/polizzilab/bunsalyze">Bunsalyze GitHub</a>
+              <a class="pill" href="https://github.com/benf549/CARPdock">CARPdock GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <div class="pub-meta">
+            <b class="pub-year">2026</b>
+            <span class="pub-badge">Preprint</span>
+          </div>
+          <div class="pub-details">
+            <p class="pub-title">
+              <a href="https://www.biorxiv.org/content/10.64898/2026.06.18.732944v1" target="_blank" rel="noopener">Molecular basis of mitochondrial leucine transport by human Sideroflexin 1</a>
+            </p>
+            <p class="pub-authors">Fiona M Fitzpatrick, Daniel T. D. Jones, Hannah Aguirre, <b>Benjamin Fry</b>, Elena T. Kaemmerer, Sijie Tan, Luise E. Veelken, Wen Han Tong, Samuel Block, Ali Aghvami, Edmund R.S. Kunji, Nicholas Polizzi, Stephen Blacklow, Nora Kory</p>
+            <p class="pub-venue">
+              <i>bioRxiv</i>
+            </p>
+            <div class="pub-links">
+              <a class="pill" href="https://www.biorxiv.org/content/10.64898/2026.06.18.732944v1">bioRxiv</a>
+              <a class="pill" href="https://github.com/jwohlwend/boltz">Boltz-2 GitHub</a>
+              <a class="pill" href="https://github.com/google-deepmind/alphafold3">AlphaFold3 GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <div class="pub-meta">
+            <b class="pub-year">2024</b>
+            <span class="pub-badge">Conference Paper</span>
+          </div>
+          <div class="pub-details">
+            <p class="pub-title">
+              <a href="https://arxiv.org/abs/2402.18396" target="_blank" rel="noopener">Deep confident steps to new pockets: Strategies for docking generalization</a>
+            </p>
+            <p class="pub-authors">Gabriele Corso, Arthur Deng, <b>Benjamin Fry</b>, Nicholas Polizzi, Regina Barzilay, Tommi Jaakkola</p>
+            <p class="pub-venue"><i>ICLR 2024</i></p>
+            <div class="pub-links">
+              <a class="pill" href="https://arxiv.org/abs/2402.18396">arXiv</a>
+              <a class="pill" href="https://github.com/gcorso/DiffDock">DiffDock-L / DockGen GitHub</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <div class="pub-meta">
+            <b class="pub-year">2022</b>
+            <span class="pub-badge">Workshop Paper</span>
+          </div>
+          <div class="pub-details">
+            <p class="pub-title">
+              <a href="https://www.dropbox.com/scl/fi/1apt84sehtyh8dggbzlms/Ligand-aware_protein_sequence_design_using_protein_self_contacts.pdf?rlkey=43uhuqct9dliss5nsitkt7u8p&e=1&dl=0" target="_blank" rel="noopener">Ligand-aware protein sequence design using protein self-contacts</a>
+            </p>
+            <p class="pub-authors">Jody Mou, <b>Benjamin Fry</b>, Nicholas Polizzi</p>
+            <p class="pub-venue"><i>NeurIPS Machine Learning in Structural Biology Workshop 2022</i></p>
+            <div class="pub-links">
+              <a class="pill" href="https://www.dropbox.com/scl/fi/1apt84sehtyh8dggbzlms/Ligand-aware_protein_sequence_design_using_protein_self_contacts.pdf?rlkey=43uhuqct9dliss5nsitkt7u8p&e=1&dl=0">Link</a>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ CV ════════════════════════════════════════════════════ -->
+  <section id="cv" class="section section-tint">
+    <div class="container">
+
+      <div class="cv-header">
+        <h2 class="sh" style="margin:0">Curriculum Vitae</h2>
+        <a href="assets/benjamin_fry-cv-0626.pdf" class="btn btn-ghost"
+           target="_blank" rel="noopener">↓ Download PDF</a>
+      </div>
+
+      <div class="cv-doc">
+
+        <div class="cv-block">
+          <h3 class="cv-cat">Education</h3>
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>PhD in Biophysics</strong>
+              <span class="cv-sub">Harvard University · Cambridge, MA</span>
+              <span class="cv-note">Advisor: Prof. Nicholas Polizzi · Thesis: "Design and Discovery of Novel Protein-Ligand Interactions Leveraging Synthetic
+Data and Deep Learning Methods" (Working Title)</span>
+            </div>
+            <time class="cv-date">2022-present (expected graduation May 2027)</time>
+          </div>
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>BA in Biophysics</strong>
+              <span class="cv-sub">Johns Hopkins University · Baltimore, MD</span>
+              <span class="cv-note">Minor in Computer Science</span>
+            </div>
+            <time class="cv-date">2018-2022</time>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h3 class="cv-cat">Research Experience</h3>
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Graduate Research Assistant</strong>
+              <span class="cv-sub">Polizzi Lab · Dana-Farber Cancer Institute / Harvard Medical School</span>
+              <div class="cv-note">
+                <ul class="cv-bullets">
+                  <li>Developed LASErMPNN, an equivariant graph neural network for ligand-conditioned protein sequence design conditioned on 3D structure.</li>
+                  <li>Identified NISE: a binder optimization protocol (Neural Iterative Selection and Expansion) that leverages protein-ligand co-structure prediction neural networks (RoseTTAFold-All Atom, Boltz, AlphaFold3) in conjunction with LASErMPNN to jointly optimize a ligand-binding protein's sequence and structure.</li>
+                  <li>Implemented a structural bioinformatics informed filtering and ranking pipeline to select LASErMPNN designs achieving unprecedented experimentally determined success rates and affinities over a range of small molecule targets.</li>
+                </ul>
+              </div>
+            </div>
+            <time class="cv-date">2022-present</time>
+          </div>
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Rosetta Commons Research Experience for Undergraduates (REU) Student</strong>
+              <span class="cv-sub">Kulp Lab · Wistar Institute</span>
+              <div class="cv-note">
+                <ul class="cv-bullets">
+                  <li>Implemented "Cloaking with Glycans" protocol to scan protein structures for N-linked glycosylation sites away from sites of interest to guide neutralizing antibody development.</li>
+                </ul>
+              </div>
+            </div>
+            <time class="cv-date">Summer 2021</time>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h3 class="cv-cat">Awards &amp; Fellowships</h3>
+
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Biophysics Prize Fellowship</strong>
+              <span class="cv-sub">Marci and Martin Karplus Family Foundation</span>
+            </div>
+            <time class="cv-date">February 2026</time>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Mini Grant Recipient</strong>
+              <span class="cv-sub">Rosetta Commons</span>
+            </div>
+            <time class="cv-date">October 2025</time>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Graduate Research Fellowship (GRFP)</strong>
+              <span class="cv-sub">National Science Foundation</span>
+            </div>
+            <time class="cv-date">April 2024</time>
+          </div>
+
+        </div>
+
+        <div class="cv-block">
+          <h3 class="cv-cat">Teaching</h3>
+          <div class="cv-row">
+            <div class="cv-main">
+              <strong>Teaching Fellow — LIFESCI 1a</strong>
+              <span class="cv-sub">Harvard University</span> 
+              <span class="cv-sub">The LS1a course merges chemistry and molecular/cellular biology, focusing on applying these principles to human diseases. Teaching duties included leading a weekly chalk-talk style review of lecture material and guiding students through lab exercises (e.g. PCR, SDS-PAGE, and protein structure analysis with PyMOL).</span>
+            </div>
+            <time class="cv-date">Fall Semester 2023</time>
+          </div>
+        </div>
+
+        <div class="cv-block cv-last">
+          <h3 class="cv-cat">Skills</h3>
+          <dl class="skills">
+            <div><dt>Programming</dt><dd>Python, bash, C/C++</dd></div>
+            <div><dt>Libraries</dt><dd>PyTorch, ProDy, NumPy, Pandas, Matplotlib, Seaborn, Boltz-1/2</dd></div>
+            <div><dt>Tools</dt><dd>Git, SLURM, Docker, Singularity</dd></div>
+          </dl>
+        </div>
+
+      </div><!-- /cv-doc -->
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══════════════════════════════════════════════ -->
+  <section id="contact" class="section">
+    <div class="container contact-wrap">
+      <h2 class="sh">Contact</h2>
+      <p class="section-lead">
+        Happy to discuss research, collaborations, or opportunities.
+      </p>
+      <ul class="contact-grid">
+        <li>
+          <span class="c-icon">✉</span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:bfry@g.harvard.edu">bfry@g.harvard.edu</a>
+          </div>
+        </li>
+        <li>
+          <span class="c-icon">📍</span>
+          <div>
+            <strong>Office</strong>
+            <span>Floor 4, Longwood Center, Dana-Farber Cancer Institute</span>
+          </div>
+        </li>
+        <li>
+          <span class="c-icon">🎓</span>
+          <div>
+            <strong>Google Scholar</strong>
+            <a href="https://scholar.google.com/citations?user=2TE2_OkAAAAJ" target="_blank" rel="noopener">View profile</a>
+          </div>
+        </li>
+        <li>
+          <span class="c-icon">💻</span>
+          <div>
+            <strong>GitHub</strong>
+            <a href="https://github.com/benf549" target="_blank" rel="noopener">www.github.com/benf549</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        © 2026 Benjamin Fry ·
+        Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
